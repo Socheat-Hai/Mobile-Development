@@ -1,9 +1,11 @@
-import 'package:flutter/foundation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:grocery_app/models/grocery.dart';
 
 class GroceryForm extends StatefulWidget {
-  const GroceryForm({super.key});
+  const GroceryForm({super.key, required this.onCreate});
+
+  final void Function(Grocery) onCreate;
 
   @override
   State<GroceryForm> createState() => _GroceryFormState();
@@ -49,7 +51,7 @@ class _GroceryFormState extends State<GroceryForm> {
       quantity: _quantity!,
       category: itemCategory,
     );
-    Navigator.pop(context, newItem);
+    widget.onCreate(newItem);
   }
 
   void onCancel() {
