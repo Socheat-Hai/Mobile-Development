@@ -23,7 +23,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
       context: context,
       isScrollControlled: true, 
       builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding: EdgeInsets.only(bottom: 20),
         child: GroceryForm(
           onCreate: (newGrocery) {
           setState(() {
